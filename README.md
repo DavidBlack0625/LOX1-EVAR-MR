@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains all analysis code for the Mendelian randomization (MR) study examining the genetic association between OLR1 (LOX-1) expression and abdominal aortic aneurysm (AAA) risk, including colocalization and a parallel-pathway analysis of CRP and IL6R.
+The study includes IL6R as a positive control and CRP as a secondary comparison. Neither is analysed as a mediator of the OLR1 effect.
 
 ## Study Design
 
@@ -13,7 +13,9 @@ This repository contains all analysis code for the Mendelian randomization (MR) 
 
 ## Instrument selection
 
-OLR1 cis-eQTLs (within ±1 Mb of ENSG00000173391) were carried forward **without a p-value filter** and clumped for independence (`clump_kb = 10000`, `clump_r2 = 0.001`, 1000 Genomes Phase 3 EUR reference), yielding 31 variants; 24 remained after harmonization with the outcome. Nine of the 31 reached conventional genome-wide significance (p < 5×10⁻⁸); all were retained because per-variant effects on OLR1 expression are modest and restricting to genome-wide significant variants would have substantially reduced instrument strength.
+OLR1 cis-eQTLs (within ±1 Mb of ENSG00000173391) were selected at p<1×10⁻⁵. All 31 retained variants were located on chromosome 12 within a 52.8 kb interval and were carried forward for analysis; 24 remained after harmonisation with the outcome. Nine of the 31 reached conventional genome-wide significance (p<5×10⁻⁸).
+
+The original API-based clumping step failed and the fallback returned the unpruned list. Pairwise linkage disequilibrium was therefore computed against 1000 Genomes phase 3 EUR. The 31 variants resolved into six LD blocks. The revised primary analysis used one representative per block with outcome data (five variants).
 
 ## Effect-size scale
 
@@ -23,15 +25,17 @@ $$\beta_{\text{per SD}} = \frac{Z}{\sqrt{2p(1-p)N}}, \quad N = 31{,}684$$
 
 using 1000 Genomes allele frequencies; 23 of the 24 harmonised variants could be rescaled (rs2896042 is tri-allelic and lacks allele-frequency data).
 
-## Key Findings
+## Key findings
 
 | Analysis | Result |
-|----------|--------|
-| OLR1 → AAA | IVW OR = 1.0023 per 1-unit eQTL Z-score (95% CI 1.0003–1.0043), p = 0.022; equivalent to **OR 1.29 per SD (95% CI 1.03–1.62), p = 0.028** |
-| Colocalization | PP.H4 < 2% (negative; PP.H1 > 75%) across all three eQTL sources |
-| CRP → AAA | OR = 0.968 (95% CI 0.864–1.085), p = 0.580 (null) |
-| IL6R → AAA | OR = 0.722 per unit genetically predicted sIL6R (95% CI 0.680–0.767), p = 2.96×10⁻²⁶; per-Ala358-allele OR 0.86 (95% CI 0.82–0.90) |
-| Trans-eQTL screen (OLR1 → IL6R/CRP) | 0/31 SNP overlap (null; the two pathways are genetically independent) |
+|---|---|
+| Revised primary OLR1 → AAA IVW, 5 LD-block representatives | OR 1.0031 (95% CI 0.9983–1.0078), p=0.203 |
+| Original 24 correlated variants | OR 1.0023 (95% CI 1.0003–1.0043), p=0.022; SE underestimated by correlated instruments |
+| Genome-wide significant variants only | OR 1.0014 (95% CI 0.9986–1.0043), p=0.321 |
+| Colocalization | PP.H4 0.011–0.017; PP.H1 dominant (0.754–0.988); no shared causal variant |
+| IL6R → AAA positive control | OR 0.722 (95% CI 0.680–0.767), p=2.96×10⁻²⁶; per-Ala358-allele OR 0.86 |
+| CRP → AAA | OR 0.968 (95% CI 0.864–1.085), p=0.580 |
+
 
 ## Repository Structure
 
@@ -94,7 +98,7 @@ LOX1-EVAR-MR/
 
 If you use this code, please cite:
 
-Wei W. Genetically Predicted OLR1 Expression and Abdominal Aortic Aneurysm Risk: A Mendelian Randomization Study with Colocalization and Parallel-Pathway Analysis. *Journal of Vascular Surgery: Vascular Science*, 2026. (Manuscript under review)
+Wei W. Limited Genetic Support for OLR1 (LOX-1) as a Causal Target for Abdominal Aortic Aneurysm: A Mendelian Randomization and Colocalization Study. *Journal of Vascular Surgery: Vascular Science*, 2026. (Revised manuscript under review)
 
 ## License
 
