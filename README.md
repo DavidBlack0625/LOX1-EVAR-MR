@@ -8,7 +8,7 @@ The study includes IL6R as a positive control and CRP as a secondary comparison.
 
 - **Exposure**: OLR1 (LOX-1) cis-eQTLs from eQTLGen (whole blood, n=31,684) and GTEx v8 (Artery_Tibial, Artery_Coronary)
 - **Outcome**: Abdominal aortic aneurysm (FinnGen R12, I9_ABAORTANEUR, 4,439 cases / 463,106 controls)
-- **Parallel pathways**: C-reactive protein (CRP) and interleukin-6 receptor (IL6R), analysed as independent exposures rather than as mediators
+- **Comparison analyses**: IL6R was included as a positive control and CRP as a secondary comparison; neither was analysed as a mediator of the OLR1 effect.
 - **Methods**: Two-sample MR (IVW, MR-Egger, weighted median, simple mode, weighted mode), coloc.abf, two-step trans-eQTL screen to test genetic overlap between OLR1 instruments and IL6R/CRP
 
 ## Instrument selection
@@ -64,7 +64,7 @@ LOX1-EVAR-MR/
 └── README.md
 ```
 
-> File names such as `13_mediation_mr_final.py` and `34_render_mediation_forest.py` predate the change in framing and are kept for reproducibility; the analysis they perform is a two-step parallel-pathway comparison, not a mediation decomposition.
+> Legacy filenames are retained for reproducibility. These scripts do not establish mediation; IL6R and CRP are presented only as comparison analyses in the revised manuscript.
 
 ## Data Sources
 
@@ -91,7 +91,7 @@ LOX1-EVAR-MR/
 
 ## Known issues
 
-- `12_download_and_extract.py` selects the lead SNP with `max(..., key=pval)`, which returns the *least* significant variant; this should be `min`. The OLR1 primary analysis (script 04) is unaffected.
+- `12_download_and_extract.py` selects the lead SNP with `max(..., key=pval)`, which returns the *least* significant variant; this should be `min`. This bug affects script 12. Separately, the original script 04 analysis used correlated instruments and has been superseded by the revised LD-block analysis.
 - Results in `results/tables/` were produced before the per-SD rescaling described above; the Z-score scale values are those in the manuscript's Table I.
 
 ## Citation
