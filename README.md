@@ -47,13 +47,13 @@ LOX1-EVAR-MR/
 │   ├── 05_prepare_coloc_data.py      # Colocalization data preparation
 │   ├── 06_coloc_analysis.R           # Colocalization analysis (R)
 │   ├── 12_download_and_extract.py    # FinnGen download + SNP extraction
-│   ├── 13_mediation_mr_final.py      # Step 2 parallel-pathway MR
+│   ├── 13_mediation_mr_final.py      # Legacy comparison-analysis script
 │   ├── 14_generate_report.py         # HTML report generation
 │   ├── 17_download_trans_eqtl.py     # Step 1 eQTLGen trans-eQTL
 │   ├── 26_fix_pvalue_precision.py    # P-value precision fix
 │   ├── 29_final_data_audit.py        # Data completeness audit
 │   ├── 33_convert_figures.py         # High-DPI figure conversion
-│   └── 34_render_mediation_forest.py # Parallel-pathway forest plot
+│   └── 34_render_mediation_forest.py # Legacy comparison forest plot
 ├── data/                             # Data files (not included - see sources)
 │   ├── exposure/                     # eQTL exposure data
 │   ├── outcome/                      # FinnGen AAA GWAS
@@ -92,7 +92,7 @@ LOX1-EVAR-MR/
 ## Known issues
 
 - `12_download_and_extract.py` selects the lead SNP with `max(..., key=pval)`, which returns the *least* significant variant; this should be `min`. This bug affects script 12. Separately, the original script 04 analysis used correlated instruments and has been superseded by the revised LD-block analysis.
-- Results in `results/tables/` were produced before the per-SD rescaling described above; the Z-score scale values are those in the manuscript's Table I.
+- Files in `results/tables/` preserve the original pre-revision analyses, including the correlated 24-variant MR. They are retained for provenance and are not the revised primary results. The revised LD-block analyses are reported in Supplemental Tables VII and VIII of the revised manuscript.
 
 ## Citation
 
