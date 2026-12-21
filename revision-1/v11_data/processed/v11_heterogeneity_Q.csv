@@ -1,0 +1,9 @@
+outcome,set,n_snp,Q_type,Q,df,p,note
+finngen,primary (5 representatives),5,covariance-weighted (GIVW),1.5493869083712726,4,0.8178586571822376,Valid under correlation; uses the GIVW point estimate
+finngen,primary (5 representatives),5,conventional Cochran (assumes independent SNPs),1.0321612404791254,4,0.9048807111483608,Descriptive only; E[Q] != df when instruments are correlated
+aaagen,primary (5 representatives),5,covariance-weighted (GIVW),2.3446461934943206,4,0.6726528209120621,Valid under correlation; uses the GIVW point estimate
+aaagen,primary (5 representatives),5,conventional Cochran (assumes independent SNPs),1.4229300225970696,4,0.8402000373311332,Descriptive only; E[Q] != df when instruments are correlated
+finngen,exclude rs11053632 (4 representatives),4,covariance-weighted (GIVW),1.4718401180098515,3,0.6887846986891961,Valid under correlation; uses the GIVW point estimate
+finngen,exclude rs11053632 (4 representatives),4,conventional Cochran (assumes independent SNPs),0.7831501087692382,3,0.8534929137793531,Descriptive only; E[Q] != df when instruments are correlated
+aaagen,exclude rs11053632 (4 representatives),4,covariance-weighted (GIVW),2.301116223579236,3,0.512307101899411,Valid under correlation; uses the GIVW point estimate
+aaagen,exclude rs11053632 (4 representatives),4,conventional Cochran (assumes independent SNPs),1.3609962892202712,3,0.7147023351638226,Descriptive only; E[Q] != df when instruments are correlated

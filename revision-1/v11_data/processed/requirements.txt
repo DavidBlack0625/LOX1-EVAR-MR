@@ -1,0 +1,17 @@
+# Python dependencies for the OLR1-AAA MR reproducibility package.
+# Lower bounds only; no exact pin is recorded in this package.
+# Python 3.13 was used for build_ld_from_1000g_vcf.py.
+
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+
+# Only required by build_ld_from_1000g_vcf.py (rebuilding the 31x31 signed LD
+# matrix from the 1000 Genomes Phase 3 VCF). Not needed for the fast
+# reproduction path.
+pysam>=0.21
+
+# Only required by figures.py (regenerating the four figures).
+matplotlib>=3.7
+
+Pillow>=9.0
