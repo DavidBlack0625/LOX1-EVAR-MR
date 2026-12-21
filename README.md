@@ -1,110 +1,62 @@
-# OLR1-EVAR-MR: Mendelian Randomization Analysis of OLR1 and Abdominal Aortic Aneurysm
+Limited Genetic Evidence for a Causal Role of OLR1 Expression in Abdominal Aortic Aneurysm
+Revision 1 contains the analyses used in the revised manuscript. Start with the analysis guide or open the 37-row results table. The v11 prefix identifies the statistical files retained for this revision.
 
-## Overview
+Research question and findings
+We assessed whether genetically predicted whole-blood expression of OLR1, which encodes LOX-1, was associated with the odds of abdominal aortic aneurysm (AAA). We also examined how correlation among genetic instruments affected the precision of Mendelian randomization (MR) estimates.
 
-The study includes IL6R as a positive control and CRP as a secondary comparison. Neither is analysed as a mediator of the OLR1 effect.
+Outcome dataset	Analysis	Variants	Odds ratio (95% CI)	P value
+FinnGen Release 12	Primary GIVW	5	1.10 (0.62–1.93)	0.746
+AAAgen 2023	External outcome GIVW	5	1.03 (0.79–1.33)	0.849
+Odds ratios are per one-unit increase in genetically predicted OLR1 expression on the reconstructed eQTLGen normalized expression scale. Both analyses used the same exposure instruments. Neither showed a robust association after adjustment for linkage disequilibrium (LD). The confidence intervals remain compatible with clinically meaningful effects. The results do not establish mediation or support prioritizing LOX-1 as an AAA treatment target on the basis of whole-blood genetics alone.
 
-## Study Design
+Analysis design
+We reconstructed exposure effects for 31 whole-blood OLR1 cis-eQTLs using eQTLGen Z-scores, variant-specific sample sizes and assessed-allele frequencies.
+We estimated signed pairwise LD from 503 European reference participants in the 1000 Genomes Project phase 3 panel. Single-linkage clustering at r² ≥ 0.5 yielded five components. We selected one representative per component.
+The representatives remained correlated (maximum absolute r = 0.603). Generalized inverse-variance weighting (GIVW) incorporated signed LD in the outcome covariance matrix.
+Sensitivity analyses examined allele orientation, uncertainty in reference LD for a low-frequency variant, alternative instrument sets and exclusion of individual representatives. The 24-variant comparison excluded seven palindromic variants and retained residual LD.
+Why the LD adjustment matters. In FinnGen, keeping all 31 variants and the conventional IVW weights fixed left the odds ratio at 1.26. Accounting for correlation increased the standard error of the log odds ratio from 0.091 to 0.374 and changed the P value from 0.010 to 0.534. This comparison illustrates the impact of the independence assumption.
 
-- **Exposure**: OLR1 (LOX-1) cis-eQTLs from eQTLGen (whole blood, n=31,684) and GTEx v8 (Artery_Tibial, Artery_Coronary)
-- **Outcome**: Abdominal aortic aneurysm (FinnGen R12, I9_ABAORTANEUR, 4,439 cases / 463,106 controls)
-- **Comparison analyses**: IL6R was included as a positive control and CRP as a secondary comparison; neither was analysed as a mediator of the OLR1 effect.
-- **Methods**: Two-sample MR (IVW, MR-Egger, weighted median, simple mode, weighted mode), coloc.abf, two-step trans-eQTL screen to test genetic overlap between OLR1 instruments and IL6R/CRP
+The European LD panel is an approximation for the multi-ancestry AAAgen dataset. GIVW treats the estimated LD matrix as known. The revised manuscript uses IL6R rs2228145 only as an outcome check. This directory focuses on the OLR1 analyses.
 
-## Instrument selection
+Files and reproducibility
+Resource	Contents
+Results and heterogeneity statistics	Aggregate estimates and diagnostic analyses
+Signed r and r²	Two 31 × 31 LD matrices
+MR analysis and figure generation	Python scripts for estimates and four figures
+Required filenames and column definitions	Specifications for six local CSV inputs
+Verification script, tested versions and checksums	Numerical checks, software environment and file integrity
+Six local input files are required for numerical reproduction. The public folder includes the aggregate results and LD matrices. It omits the six harmonized input extracts and individual-level genotypes. Obtain or prepare the inputs under the applicable source data terms. Place all six CSVs together in one local directory.
 
-OLR1 cis-eQTLs (within ±1 Mb of ENSG00000173391) were selected at p<1×10⁻⁵. All 31 retained variants were located on chromosome 12 within a 52.8 kb interval and were carried forward for analysis; 24 remained after harmonisation with the outcome. Nine of the 31 reached conventional genome-wide significance (p<5×10⁻⁸).
+From the repository root, run the following commands in a Python environment. Replace the example path with the directory containing the six CSVs.
 
-The original API-based clumping step failed and the fallback returned the unpruned list. Pairwise linkage disequilibrium was therefore computed against 1000 Genomes phase 3 EUR. The 31 variants resolved into six LD blocks. The revised primary analysis used one representative per block with outcome data (five variants).
+cd revision-1
+python -m pip install -r requirements.txt
+python verify.py "/path/to/local/processed"
+The verifier runs the analysis in a temporary directory, compares the 37 MR rows with the archived estimates and checks the number, width and resolution of the four TIFF files. It uses the supplied LD matrix. It does not download source datasets, reconstruct the inputs from raw data or check every figure label.
 
-## Effect-size scale
+Data sources
+eQTLGen — whole-blood cis-eQTL summary statistics.
+FinnGen Release 12 — AAA endpoint I9_ABAORTANEUR, 4,439 cases and 463,106 controls.
+AAAgen 2023 — external AAA outcome, 39,221 cases and 1,086,107 controls.
+1000 Genomes Project — phase 3 European LD reference panel.
+GTEx v8 — descriptive arterial eQTL comparisons.
+Historical analyses and known issues
+The top-level scripts and results directories preserve earlier work. The original API clumping step failed and returned an unpruned variant list. Earlier results used different exposure scaling and assumptions about instrument independence. Use the estimates in revision-1 for the revised manuscript.
 
-eQTLGen distributes **Z-scores**, not beta coefficients with standard errors. The Z-score was therefore used as the effect estimate with the standard error set to 1, a convention in eQTL-based MR; primary estimates are expressed **per 1-unit increase in the OLR1 eQTL Z-score**. To aid interpretation, per-standard-deviation effect sizes were approximated as
+The historical script scripts/12_download_and_extract.py selected the largest P value when identifying a lead variant. The smallest P value identifies the most statistically significant variant. The Revision 1 verification workflow does not run that script. Historical filenames referring to mediation do not establish a mediated effect.
 
-$$\beta_{\text{per SD}} = \frac{Z}{\sqrt{2p(1-p)N}}, \quad N = 31{,}684$$
+AI-assisted development
+WorkBuddy (Tencent) assisted with code development and debugging. ChatGPT (OpenAI) assisted with methodological review, numerical checks, figure code, verification procedures and documentation. The author is responsible for reviewing the code and interpreting the results.
 
-using 1000 Genomes allele frequencies; 23 of the 24 harmonised variants could be rescaled (rs2896042 is tri-allelic and lacks allele-frequency data).
+Citation and license
+Wei W. Limited Genetic Evidence for a Causal Role of OLR1 Expression in Abdominal Aortic Aneurysm. Revised manuscript.
 
-## Key findings
+When citing the software, include the repository URL and the commit identifier or release tag used.
 
-| Analysis | Result |
-|---|---|
-| Revised primary OLR1 → AAA IVW, 5 LD-block representatives | OR 1.0031 (95% CI 0.9983–1.0078), p=0.203 |
-| Original 24 correlated variants | OR 1.0023 (95% CI 1.0003–1.0043), p=0.022; SE underestimated by correlated instruments |
-| Genome-wide significant variants only | OR 1.0014 (95% CI 0.9986–1.0043), p=0.321 |
-| Colocalization | PP.H4 0.011–0.017; PP.H1 dominant (0.754–0.988); no shared causal variant |
-| IL6R → AAA positive control | OR 0.722 (95% CI 0.680–0.767), p=2.96×10⁻²⁶; per-Ala358-allele OR 0.86 |
-| CRP → AAA | OR 0.968 (95% CI 0.864–1.085), p=0.580 |
+The repository code is provided under the MIT License. Third-party data remain subject to their respective providers’ terms.
 
+Contact
+Wei Wei, MMed
+Department of General Surgery, Chengdu Fifth People's Hospital, Chengdu, China
+DavidBlack0625@outlook.com
 
-## Repository Structure
-
-```
-LOX1-EVAR-MR/
-├── scripts/                          # Analysis scripts
-│   ├── 03_run_mr.R                   # GTEx MR analysis (R)
-│   ├── 04_mr_eqtlgen.R               # eQTLGen MR analysis (R)
-│   ├── 05_prepare_coloc_data.py      # Colocalization data preparation
-│   ├── 06_coloc_analysis.R           # Colocalization analysis (R)
-│   ├── 12_download_and_extract.py    # FinnGen download + SNP extraction
-│   ├── 13_mediation_mr_final.py      # Legacy comparison-analysis script
-│   ├── 14_generate_report.py         # HTML report generation
-│   ├── 17_download_trans_eqtl.py     # Step 1 eQTLGen trans-eQTL
-│   ├── 26_fix_pvalue_precision.py    # P-value precision fix
-│   ├── 29_final_data_audit.py        # Data completeness audit
-│   ├── 33_convert_figures.py         # High-DPI figure conversion
-│   └── 34_render_mediation_forest.py # Legacy comparison forest plot
-├── data/                             # Data files (not included - see sources)
-│   ├── exposure/                     # eQTL exposure data
-│   ├── outcome/                      # FinnGen AAA GWAS
-│   └── mediators/                    # CRP/IL6R instruments
-├── results/
-│   ├── tables/                       # Result CSV files
-│   └── figures_highres/              # 300 DPI figures (TIFF/PDF/PNG)
-└── README.md
-```
-
-> Legacy filenames are retained for reproducibility. These scripts do not establish mediation; IL6R and CRP are presented only as comparison analyses in the revised manuscript.
-
-## Data Sources
-
-| Data | Source | Access |
-|------|--------|--------|
-| OLR1 eQTL (blood) | eQTLGen (n=31,684) | https://www.eqtlgen.org/ |
-| OLR1 eQTL (artery) | GTEx v8 | https://gtexportal.org/ |
-| AAA GWAS | FinnGen R12 | https://r12.finngen.fi/ |
-| CRP variants | Wensley F, et al. BMJ. 2011;342:d548 (4 CRP variants) | See reference 13 in manuscript |
-| IL6R variant | rs2228145 (Asp358Ala); Harrison SC, et al. Eur Heart J. 2013;34(48):3707-3716 | See references 22–24 in manuscript |
-| trans-eQTL | eQTLGen trans-eQTL | https://www.eqtlgen.org/trans-eqtls.html |
-
-## Software Requirements
-
-- Python 3.10+ (pandas, numpy, scipy, Pillow)
-- R 4.3+ (TwoSampleMR, coloc, data.table, ggplot2)
-- No special hardware required
-
-## Reproducing Results
-
-1. Download the FinnGen R12 AAA GWAS from `https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_I9_ABAORTANEUR.gz`
-2. Download eQTLGen OLR1 cis-eQTLs from `https://www.eqtlgen.org/cis-eqtls.html`
-3. Run scripts in numerical order (03 → 04 → 05 → 06 → … → 34)
-
-## Known issues
-
-- `12_download_and_extract.py` selects the lead SNP with `max(..., key=pval)`, which returns the *least* significant variant; this should be `min`. This bug affects script 12. Separately, the original script 04 analysis used correlated instruments and has been superseded by the revised LD-block analysis.
-- Files in `results/tables/` preserve the original pre-revision analyses, including the correlated 24-variant MR. They are retained for provenance and are not the revised primary results. The revised LD-block analyses are reported in Supplemental Tables VII and VIII of the revised manuscript.
-
-## Citation
-
-If you use this code, please cite:
-
-Wei W. Limited Genetic Support for OLR1 (LOX-1) as a Causal Target for Abdominal Aortic Aneurysm: A Mendelian Randomization and Colocalization Study. *Journal of Vascular Surgery: Vascular Science*, 2026. (Revised manuscript under review)
-
-## License
-
-MIT License
-
-## Contact
-
-Wei Wei (魏巍) — Department of General Surgery, Chengdu Fifth People's Hospital, China
-Email: DavidBlack0625@outlook.com
